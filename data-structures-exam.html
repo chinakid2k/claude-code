@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据结构期末复习超级测验</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn.secondary {
+            background: #764ba2;
+        }
+
+        .btn.secondary:hover {
+            background: #653a8a;
+        }
+
+        .section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .question:hover {
+            background: #e9ecef;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .options {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .option {
+            margin: 8px 0;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .answer {
+            display: none;
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #28a745;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .answer.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-label {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .answer-content {
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .answer-content pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+        }
+
+        .answer-content code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+        }
+
+        .toggle-answer {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .toggle-answer:hover {
+            background: #5568d3;
+        }
+
+        .chapter-divider {
+            color: #764ba2;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 25px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .tree-diagram {
+            font-family: monospace;
+            white-space: pre;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2em;
+            color: #667eea;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>数据结构期末复习超级测验</h1>
+            <div class="subtitle">试卷 + 答案详解</div>
+            <div class="score-display">总分：100分 | 题目数量：62题</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="showAllAnswers()">显示所有答案</button>
+            <button class="btn secondary" onclick="hideAllAnswers()">隐藏所有答案</button>
+        </div>
+
+        <!-- 选择题部分 -->
+        <div class="section">
+            <div class="section-title">第一部分：选择题（每题2分，共40分）</div>
+
+            <div class="chapter-divider">第一章 绪论</div>
+
+            <div class="question">
+                <div class="question-text">1. 数据结构是一门研究什么的学科？</div>
+                <div class="options">
+                    <div class="option">A. 数值计算</div>
+                    <div class="option">B. 非数值计算程序设计中的操作对象及其关系和操作</div>
+                    <div class="option">C. 编程语言</div>
+                    <div class="option">D. 操作系统</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">数据结构是一门研究非数值计算程序设计中的操作对象，以及这些对象之间的关系和操作的学科。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">2. 以下哪个不是算法的特性？</div>
+                <div class="options">
+                    <div class="option">A. 有穷性</div>
+                    <div class="option">B. 确定性</div>
+                    <div class="option">C. 随机性</div>
+                    <div class="option">D. 可行性</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：C</div>
+                    <div class="answer-content">算法的五个特性是：有穷性、确定性、可行性、输入、输出。随机性不是算法的特性。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">3. 时间复杂度O(n²)和O(n log n)相比，哪个效率更高？</div>
+                <div class="options">
+                    <div class="option">A. O(n²)</div>
+                    <div class="option">B. O(n log n)</div>
+                    <div class="option">C. 一样</div>
+                    <div class="option">D. 无法比较</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">时间复杂度越小，效率越高。O(n log n) < O(n²)，因此O(n log n)效率更高。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">4. 数据的逻辑结构不包括以下哪种？</div>
+                <div class="options">
+                    <div class="option">A. 集合</div>
+                    <div class="option">B. 线性结构</div>
+                    <div class="option">C. 树形结构</div>
+                    <div class="option">D. 顺序结构</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：D</div>
+                    <div class="answer-content">数据的逻辑结构分为四种：集合、线性结构、树形结构、图状结构。顺序结构是存储结构，不是逻辑结构。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第二章 线性表</div>
+
+            <div class="question">
+                <div class="question-text">5. 在长度为N的顺序表中，在第i位插入一个元素，需要移动多少个元素？</div>
+                <div class="options">
+                    <div class="option">A. N-i</div>
+                    <div class="option">B. N-i+1</div>
+                    <div class="option">C. i</div>
+                    <div class="option">D. i-1</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">在第i位插入元素，需要将第i位及其后面的元素都向后移动，即N-i+1个元素。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">6. 单链表的最大优点是什么？</div>
+                <div class="options">
+                    <div class="option">A. 可以随机访问</div>
+                    <div class="option">B. 插入删除不需要移动元素</div>
+                    <div class="option">C. 存储密度高</div>
+                    <div class="option">D. 访问速度快</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">单链表的最大优点是插入删除操作不需要移动元素，只需修改指针。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">7. 对于一个带头结点的单链表head，判断链表为空的条件是？</div>
+                <div class="options">
+                    <div class="option">A. head==NULL</div>
+                    <div class="option">B. head->next==NULL</div>
+                    <div class="option">C. head->next==head</div>
+                    <div class="option">D. head!=NULL</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">带头结点的单链表，判断为空的条件是head->next==NULL。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">8. 在单链表中，删除p所指结点的后继结点q，应执行的操作是？</div>
+                <div class="options">
+                    <div class="option">A. p->next=q->next; free(q);</div>
+                    <div class="option">B. p->next=q; free(q);</div>
+                    <div class="option">C. q=p->next; free(q);</div>
+                    <div class="option">D. p=q->next; free(p);</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：A</div>
+                    <div class="answer-content">删除p的后继结点q的标准操作是：先保存q的后继（p->next=q->next），然后释放q（free(q)）。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">9. 线性表的两种存储结构是？</div>
+                <div class="options">
+                    <div class="option">A. 顺序存储和链式存储</div>
+                    <div class="option">B. 散列存储和索引存储</div>
+                    <div class="option">C. 线性存储和非线性存储</div>
+                    <div class="option">D. 静态存储和动态存储</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：A</div>
+                    <div class="answer-content">线性表的两种存储结构是顺序存储结构和链式存储结构。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">10. 有序表的合并算法2.2，其基本思想是？</div>
+                <div class="options">
+                    <div class="option">A. 直接连接两个表</div>
+                    <div class="option">B. 通过比较指针所指元素，依次摘取较小元素插入新表</div>
+                    <div class="option">C. 先排序再合并</div>
+                    <div class="option">D. 递归合并</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">有序表合并的基本思想是通过比较指针pa和pb所指元素的值，依次从LA或LB中"摘取"元素值较小的结点插入到LC表的最后。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第三章 栈和队列</div>
+
+            <div class="question">
+                <div class="question-text">11. 栈的特点是？</div>
+                <div class="options">
+                    <div class="option">A. 先进先出(FIFO)</div>
+                    <div class="option">B. 先进后出(LIFO)</div>
+                    <div class="option">C. 随机存取</div>
+                    <div class="option">D. 顺序存取</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">栈是后进先出(LIFO, Last In First Out)的线性表。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">12. 队列的特点是？</div>
+                <div class="options">
+                    <div class="option">A. 先进后出(LIFO)</div>
+                    <div class="option">B. 先进先出(FIFO)</div>
+                    <div class="option">C. 随机存取</div>
+                    <div class="option">D. 后进先出</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">队列是先进先出(FIFO, First In First Out)的线性表。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">13. 一个栈的入栈序列为ABCDE，则不可能的出栈序列是？</div>
+                <div class="options">
+                    <div class="option">A. BCDAE</div>
+                    <div class="option">B. EDACB</div>
+                    <div class="option">C. BCADE</div>
+                    <div class="option">D. AEDCB</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">EDACB不可能出现。因为E最后入栈，如果E先出栈，那么D、A、C、B都还在栈中，B不可能在C之后出栈。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">14. 在顺序栈中，用TOP表示栈顶元素，栈空的条件是？</div>
+                <div class="options">
+                    <div class="option">A. TOP==0</div>
+                    <div class="option">B. TOP==1</div>
+                    <div class="option">C. TOP==-1</div>
+                    <div class="option">D. TOP==STACKSIZE</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：C</div>
+                    <div class="answer-content">在顺序栈中，TOP=-1表示栈空。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">15. 数值转换（如十进制转八进制）使用的数据结构是？</div>
+                <div class="options">
+                    <div class="option">A. 队列</div>
+                    <div class="option">B. 栈</div>
+                    <div class="option">C. 树</div>
+                    <div class="option">D. 图</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">数值转换使用栈的后进先出特性，将每次求余的结果入栈，然后依次出栈得到转换后的数值。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第四章 串、数组和广义表</div>
+
+            <div class="question">
+                <div class="question-text">16. 串是由什么组成的有限序列？</div>
+                <div class="options">
+                    <div class="option">A. 整数</div>
+                    <div class="option">B. 字符</div>
+                    <div class="option">C. 实数</div>
+                    <div class="option">D. 对象</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">串是由零个或多个字符组成的有限序列。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">17. 广义表LS=(a,(b,c,d),e)的表头是？</div>
+                <div class="options">
+                    <div class="option">A. a</div>
+                    <div class="option">B. (b,c,d)</div>
+                    <div class="option">C. e</div>
+                    <div class="option">D. (a,(b,c,d))</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：A</div>
+                    <div class="answer-content">广义表的表头是第一个元素，所以LS=(a,(b,c,d),e)的表头是a。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">18. 广义表的两个重要运算是？</div>
+                <div class="options">
+                    <div class="option">A. 插入和删除</div>
+                    <div class="option">B. 取表头GetHead和取表尾GetTail</div>
+                    <div class="option">C. 查找和排序</div>
+                    <div class="option">D. 遍历和统计</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">广义表的两个重要运算是取表头GetHead和取表尾GetTail。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第五章 树和二叉树</div>
+
+            <div class="question">
+                <div class="question-text">19. 二叉树的第i层上最多有多少个结点（i≥1）？</div>
+                <div class="options">
+                    <div class="option">A. 2^i</div>
+                    <div class="option">B. 2^(i-1)</div>
+                    <div class="option">C. 2^i - 1</div>
+                    <div class="option">D. i</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">根据二叉树性质1，第i层上最多有2^(i-1)个结点。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">20. 深度为K的二叉树最多有多少个结点？</div>
+                <div class="options">
+                    <div class="option">A. 2^K</div>
+                    <div class="option">B. 2^K - 1</div>
+                    <div class="option">C. 2^(K-1)</div>
+                    <div class="option">D. K</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">根据二叉树性质2，深度为K的二叉树最多有2^K - 1个结点。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">21. 在二叉树中，若叶子结点数为n0，度为2的结点数为n2，则n0和n2的关系是？</div>
+                <div class="options">
+                    <div class="option">A. n0 = n2</div>
+                    <div class="option">B. n0 = n2 + 1</div>
+                    <div class="option">C. n0 = n2 - 1</div>
+                    <div class="option">D. n0 = 2*n2</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">这是二叉树的性质3：n0 = n2 + 1。即叶子结点数等于度为2的结点数加1。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">22. 具有n个结点的完全二叉树的深度为？</div>
+                <div class="options">
+                    <div class="option">A. log₂n</div>
+                    <div class="option">B. ⌊log₂n⌋ + 1</div>
+                    <div class="option">C. n</div>
+                    <div class="option">D. ⌈log₂n⌉</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">根据完全二叉树性质4，深度为⌊log₂n⌋ + 1。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">23. 对于完全二叉树，若某结点的编号为i，其左孩子的编号为？</div>
+                <div class="options">
+                    <div class="option">A. i-1</div>
+                    <div class="option">B. i+1</div>
+                    <div class="option">C. 2i</div>
+                    <div class="option">D. 2i+1</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：C</div>
+                    <div class="answer-content">根据完全二叉树性质5，结点i的左孩子编号为2i。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">24. 满二叉树的特点不包括？</div>
+                <div class="options">
+                    <div class="option">A. 所有分支结点都有左右子树</div>
+                    <div class="option">B. 所有叶子都在同一层</div>
+                    <div class="option">C. 存在度为1的结点</div>
+                    <div class="option">D. 叶子只能出现在最下一层</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：C</div>
+                    <div class="answer-content">满二叉树不存在度为1的结点，所有非叶子结点的度都为2。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">25. 哈夫曼树的特点是？</div>
+                <div class="options">
+                    <div class="option">A. 所有结点度为2</div>
+                    <div class="option">B. 只有度为0和度为2的结点</div>
+                    <div class="option">C. 所有叶子在同一层</div>
+                    <div class="option">D. 是完全二叉树</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">哈夫曼树只有度为0（叶子结点）和度为2（分支结点）的结点，不存在度为1的结点。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第六章 图</div>
+
+            <div class="question">
+                <div class="question-text">26. 有n个顶点的无向完全图有多少条边？</div>
+                <div class="options">
+                    <div class="option">A. n(n-1)</div>
+                    <div class="option">B. n(n-1)/2</div>
+                    <div class="option">C. n</div>
+                    <div class="option">D. n²</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">无向完全图有n(n-1)/2条边。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">27. 有n个顶点的有向完全图有多少条弧？</div>
+                <div class="options">
+                    <div class="option">A. n(n-1)</div>
+                    <div class="option">B. n(n-1)/2</div>
+                    <div class="option">C. n²</div>
+                    <div class="option">D. 2n</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：A</div>
+                    <div class="answer-content">有向完全图有n(n-1)条弧。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">28. 深度优先遍历类似于树的哪种遍历？</div>
+                <div class="options">
+                    <div class="option">A. 先序遍历</div>
+                    <div class="option">B. 中序遍历</div>
+                    <div class="option">C. 后序遍历</div>
+                    <div class="option">D. 层序遍历</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：A</div>
+                    <div class="answer-content">深度优先遍历类似于树的先序遍历。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">29. 广度优先遍历类似于树的哪种遍历？</div>
+                <div class="options">
+                    <div class="option">A. 先序遍历</div>
+                    <div class="option">B. 中序遍历</div>
+                    <div class="option">C. 后序遍历</div>
+                    <div class="option">D. 层序遍历</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：D</div>
+                    <div class="answer-content">广度优先遍历类似于树的层序遍历。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">30. 图的邻接矩阵存储中，对于无向图，矩阵是？</div>
+                <div class="options">
+                    <div class="option">A. 对称矩阵</div>
+                    <div class="option">B. 上三角矩阵</div>
+                    <div class="option">C. 下三角矩阵</div>
+                    <div class="option">D. 稀疏矩阵</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：A</div>
+                    <div class="answer-content">无向图的邻接矩阵是对称矩阵，因为(i,j)和(j,i)表示同一条边。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第七章 查找</div>
+
+            <div class="question">
+                <div class="question-text">31. 折半查找要求线性表必须？</div>
+                <div class="options">
+                    <div class="option">A. 采用顺序存储</div>
+                    <div class="option">B. 采用链式存储</div>
+                    <div class="option">C. 采用顺序存储且有序</div>
+                    <div class="option">D. 数据量大</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：C</div>
+                    <div class="answer-content">折半查找要求线性表采用顺序存储且元素有序。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">32. 在有序表{5,13,19,21,37,56,64,75,80,88,92}中用折半查找21，需要比较几次？</div>
+                <div class="options">
+                    <div class="option">A. 1次</div>
+                    <div class="option">B. 2次</div>
+                    <div class="option">C. 3次</div>
+                    <div class="option">D. 4次</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：C</div>
+                    <div class="answer-content">在序列{5,13,19,21,37,56,64,75,80,88,92}中查找21：<br>
+                    - 第1次：mid=6，a[6]=56，21<56，向左查找<br>
+                    - 第2次：mid=3，a[3]=21，找到！<br>
+                    共比较3次。</div>
+                </div>
+            </div>
+
+            <div class="chapter-divider">第八章 排序</div>
+
+            <div class="question">
+                <div class="question-text">33. 冒泡排序的基本思想是？</div>
+                <div class="options">
+                    <div class="option">A. 选择最小元素</div>
+                    <div class="option">B. 相邻元素比较并交换，将最大元素移到最后</div>
+                    <div class="option">C. 插入元素到有序序列</div>
+                    <div class="option">D. 分治法</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">冒泡排序通过相邻元素的比较和交换，将最大（或最小）元素逐步移到序列的一端。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">34. 对n个元素进行冒泡排序，最多需要多少趟？</div>
+                <div class="options">
+                    <div class="option">A. n趟</div>
+                    <div class="option">B. n-1趟</div>
+                    <div class="option">C. n+1趟</div>
+                    <div class="option">D. log₂n趟</div>
+                </div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：B</div>
+                    <div class="answer-content">对n个元素进行冒泡排序，最多需要n-1趟。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 判断题部分 -->
+        <div class="section">
+            <div class="section-title">第二部分：判断题（每题1分，共10分）</div>
+
+            <div class="question">
+                <div class="question-text">35. 算法必须有输出，但可以没有输入。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">算法可以没有输入（如生成随机数），但必须有输出。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">36. 线性表中第一个元素没有前驱，最后一个元素没有后继。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">这是线性表的定义特征之一。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">37. 在单链表中可以随机访问任意结点。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✗（错误）</div>
+                    <div class="answer-content">单链表不能随机访问，必须从头结点开始顺序访问。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">38. 栈和队列的插入和删除操作的时间复杂度都是O(1)。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">栈和队列的插入和删除操作时间复杂度都是O(1)。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">39. 完全二叉树一定是满二叉树。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✗（错误）</div>
+                    <div class="answer-content">满二叉树一定是完全二叉树，但完全二叉树不一定是满二叉树。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">40. 二叉树的先序遍历序列和中序遍历序列可以唯一确定一棵二叉树。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">先序遍历序列和中序遍历序列可以唯一确定一棵二叉树。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">41. 哈夫曼树中不存在度为1的结点。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">这是哈夫曼树的重要性质。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">42. 强连通图的任意两个顶点之间都存在路径。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">强连通图中任意两个顶点之间都存在路径。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">43. 折半查找适用于任何存储结构的有序表。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✗（错误）</div>
+                    <div class="answer-content">折半查找只适用于顺序存储结构，不适用于链式存储。</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">44. 冒泡排序是稳定的排序算法。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：✓（正确）</div>
+                    <div class="answer-content">冒泡排序不会改变相等元素的相对位置，是稳定排序。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 填空题部分 -->
+        <div class="section">
+            <div class="section-title">第三部分：填空题（每空1分，共20分）</div>
+
+            <div class="question">
+                <div class="question-text">45. 数据的逻辑结构可分为四种：______、线性结构、______和图状结构。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">集合、树形结构</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">46. 在顺序表中插入或删除元素，平均需要移动表中______的元素。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">一半（或 n/2）</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">47. 在单链表中，p所指结点之后插入s所指结点的操作是：______；______。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">s->next=p->next; p->next=s</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">48. 栈的插入和删除操作都在______进行。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">栈顶</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">49. 队列的插入操作在______，删除操作在______。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">队尾、队首</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">50. 按照从上到下、从左到右的顺序对树中结点编号的方法称为______。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">层序编码（或顺序编号）</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">51. 若二叉树采用二叉链表存储，有n个结点，则有______个空指针域。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">n+1</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">52. 二叉树的遍历方法有：先序遍历、______、后序遍历和______。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">中序遍历、层序遍历</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">53. 在完全二叉树中，若某结点编号为i，其双亲结点编号为______。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">⌊i/2⌋</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">54. 具有n个顶点的连通图至少有______条边。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">n-1</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">55. 图的两种存储结构是______和邻接表。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">邻接矩阵</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">56. 深度优先遍历使用______数据结构，广度优先遍历使用______数据结构。</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">栈、队列</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 简答题部分 -->
+        <div class="section">
+            <div class="section-title">第四部分：简答题（每题5分，共20分）</div>
+
+            <div class="question">
+                <div class="question-text">57. 简述顺序存储结构和链式存储结构的优缺点。（5分）</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案要点：</div>
+                    <div class="answer-content">
+                        <strong>顺序存储结构：</strong><br>
+                        <strong>优点：</strong><br>
+                        1. 存储密度高，节省存储空间<br>
+                        2. 可以随机访问任意元素，存取速度快<br><br>
+
+                        <strong>缺点：</strong><br>
+                        1. 插入和删除操作需要移动大量元素，效率低<br>
+                        2. 需要预先分配固定大小的存储空间，可能造成空间浪费<br>
+                        3. 不便于扩展<br><br>
+
+                        <strong>链式存储结构：</strong><br>
+                        <strong>优点：</strong><br>
+                        1. 插入和删除操作只需修改指针，不需移动元素，效率高<br>
+                        2. 不需要预先分配存储空间，可动态分配<br>
+                        3. 便于扩展<br><br>
+
+                        <strong>缺点：</strong><br>
+                        1. 存储密度低，需要额外的指针域存储空间<br>
+                        2. 不能随机访问，只能从头结点开始顺序访问<br>
+                        3. 查找效率低
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">58. 什么是完全二叉树？完全二叉树有哪些性质？（5分）</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案要点：</div>
+                    <div class="answer-content">
+                        <strong>完全二叉树的定义：</strong><br>
+                        深度为k的二叉树，其前k-1层是满的，第k层从左到右连续存在若干结点，右边可以缺少若干结点，这样的二叉树称为完全二叉树。<br><br>
+
+                        <strong>完全二叉树的性质：</strong><br>
+                        1. 具有n个结点的完全二叉树的深度为⌊log₂n⌋ + 1<br><br>
+
+                        2. 对完全二叉树中的结点按层序编号，对任一结点i（1≤i≤n）有：<br>
+                        - 如果i=1，则结点i是根，无双亲；如果i>1，则其双亲结点编号为⌊i/2⌋<br>
+                        - 如果2i≤n，则结点i的左孩子编号为2i；否则结点i无左孩子<br>
+                        - 如果2i+1≤n，则结点i的右孩子编号为2i+1；否则结点i无右孩子<br><br>
+
+                        3. 完全二叉树适合用顺序存储结构
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">59. 简述冒泡排序的算法思想和步骤。（5分）</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案要点：</div>
+                    <div class="answer-content">
+                        <strong>算法思想：</strong><br>
+                        冒泡排序是一种交换排序，其基本思想是通过相邻元素之间的比较和交换，使较大（或较小）的元素逐渐从前往后（或从后往前）"浮"到序列的一端。<br><br>
+
+                        <strong>算法步骤：</strong><br>
+                        1. 比较相邻的两个元素，如果前面的元素大于后面的元素，就交换这两个元素<br>
+                        2. 对每一对相邻元素做同样的工作，从第一对到最后一对。这样一趟下来，最后的元素会是最大的数<br>
+                        3. 针对剩余的n-1个元素重复以上步骤<br>
+                        4. 重复步骤1~3，直到没有任何一对数字需要比较<br>
+                        5. n个元素最多需要n-1趟排序<br><br>
+
+                        <strong>时间复杂度：</strong><br>
+                        - 最好情况：O(n)（序列已经有序）<br>
+                        - 最坏情况：O(n²)<br>
+                        - 平均情况：O(n²)<br><br>
+
+                        <strong>空间复杂度：</strong>O(1)<br><br>
+
+                        <strong>稳定性：</strong>稳定排序
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">60. 什么是哈夫曼树？简述哈夫曼树的构造过程。（5分）</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案要点：</div>
+                    <div class="answer-content">
+                        <strong>哈夫曼树的定义：</strong><br>
+                        给定n个权值作为n个叶子结点，构造一棵二叉树，若树的带权路径长度达到最小，这样的二叉树称为哈夫曼树（最优二叉树）。<br><br>
+
+                        树的带权路径长度 = Σ(wi × li)，其中wi是第i个叶子结点的权值，li是从根到第i个叶子结点的路径长度。<br><br>
+
+                        <strong>构造过程：</strong><br>
+                        1. 根据给定的n个权值{w1, w2, ..., wn}，构成n棵只有根结点的二叉树，形成森林F={T1, T2, ..., Tn}<br><br>
+
+                        2. 在F中选取两棵根结点权值最小的树作为左右子树，构造一棵新的二叉树，新二叉树的根结点权值为其左右子树根结点权值之和<br><br>
+
+                        3. 从F中删除这两棵树，同时将新得到的二叉树加入F中<br><br>
+
+                        4. 重复步骤2和3，直到F中只含一棵树为止。这棵树就是哈夫曼树<br><br>
+
+                        <strong>性质：</strong><br>
+                        - 哈夫曼树中没有度为1的结点<br>
+                        - n个叶子结点的哈夫曼树共有2n-1个结点<br>
+                        - 哈夫曼树不唯一，但带权路径长度相同且最小
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 算法题部分 -->
+        <div class="section">
+            <div class="section-title">第五部分：算法题（每题5分，共10分）</div>
+
+            <div class="question">
+                <div class="question-text">61. 编写算法实现单链表的插入操作：在第i个位置插入元素x。要求写出完整的C语言代码。（5分）</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">
+                        <pre><code>// 在带头结点的单链表L的第i个位置插入值为x的新结点
+Status ListInsert(LinkList L, int i, ElemType x) {
+    // L为带头结点的单链表，本算法在L中第i个位置插入值为x的新结点
+    LinkList p, s;
+    int j = 0;
+
+    p = L;  // p指向头结点
+
+    // 查找第i-1个结点
+    while (p && j < i-1) {
+        p = p->next;
+        j++;
+    }
+
+    // 如果i<1或i>n+1，则插入位置不合法
+    if (!p || j > i-1) {
+        return ERROR;
+    }
+
+    // 生成新结点s
+    s = (LinkList)malloc(sizeof(LNode));
+    if (!s) {
+        return ERROR;  // 分配空间失败
+    }
+
+    s->data = x;  // 将x赋值给新结点的数据域
+
+    // 插入操作
+    s->next = p->next;  // 新结点的next指向原第i个结点
+    p->next = s;        // 原第i-1个结点的next指向新结点
+
+    return OK;
+}</code></pre>
+                        <strong>评分标准：</strong><br>
+                        - 正确找到第i-1个结点（2分）<br>
+                        - 创建新结点并赋值（1分）<br>
+                        - 正确的插入操作（修改指针）（2分）
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">62. 已知二叉树的先序遍历序列为ABCDEFG，中序遍历序列为CBEDAFG，请画出该二叉树，并写出后序遍历序列。（5分）</div>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">显示答案</button>
+                <div class="answer">
+                    <div class="answer-label">答案：</div>
+                    <div class="answer-content">
+                        <strong>解题步骤：</strong><br>
+                        1. 先序遍历的第一个元素A是根结点<br>
+                        2. 在中序遍历中找到A，其左边CBED是左子树，右边FG是右子树<br>
+                        3. 在先序遍历中，A后面的B是左子树的根，F是右子树的根<br>
+                        4. 对左子树CBED：B是根，在中序遍历中B的左边C是左子树，右边ED是右子树<br>
+                        5. 对右子树ED：先序中D是根，在中序中D的左边E是左子树<br>
+                        6. 对右子树FG：F是根，G是右子树<br><br>
+
+                        <strong>二叉树结构：</strong>
+                        <div class="tree-diagram">        A
+       / \
+      B   F
+     / \   \
+    C   D   G
+       /
+      E</div>
+
+                        <strong>后序遍历序列：CEDBGFA</strong><br><br>
+
+                        <strong>验证：</strong><br>
+                        - 先序遍历（根-左-右）：ABCDEFG ✓<br>
+                        - 中序遍历（左-根-右）：CBEDAFG ✓<br>
+                        - 后序遍历（左-右-根）：CEDBGFA ✓<br><br>
+
+                        <strong>评分标准：</strong><br>
+                        - 正确画出二叉树结构（3分）<br>
+                        - 正确写出后序遍历序列（2分）
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <h2 style="color: #667eea;">考试结束，请检查答题！</h2>
+            <p style="margin-top: 15px; color: #666;">祝您考试顺利！</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = '显示答案';
+            } else {
+                answer.classList.add('show');
+                button.textContent = '隐藏答案';
+            }
+        }
+
+        function showAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const buttons = document.querySelectorAll('.toggle-answer');
+
+            answers.forEach(answer => {
+                answer.classList.add('show');
+            });
+
+            buttons.forEach(button => {
+                button.textContent = '隐藏答案';
+            });
+        }
+
+        function hideAllAnswers() {
+            const answers = document.querySelectorAll('.answer');
+            const buttons = document.querySelectorAll('.toggle-answer');
+
+            answers.forEach(answer => {
+                answer.classList.remove('show');
+            });
+
+            buttons.forEach(button => {
+                button.textContent = '显示答案';
+            });
+        }
+    </script>
+</body>
+</html>
